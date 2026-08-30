@@ -1,5 +1,5 @@
 import { resolvePlatform, type Platform } from "./platforms";
-import type { CanonicalVersion } from "./versions";
+import type { VersionIdentity } from "./versions";
 
 export interface MoveOperation {
   source: string[];
@@ -14,11 +14,11 @@ export interface InstallPlan {
   launcherName: "godot" | "godot.cmd";
 }
 
-function windowsStem(version: CanonicalVersion, assetArch: string): string {
+function windowsStem(version: VersionIdentity, assetArch: string): string {
   return `Godot_v${version.canonical}_${assetArch}`;
 }
 
-export function buildInstallPlan(version: CanonicalVersion, os: string, arch: string): InstallPlan {
+export function buildInstallPlan(version: VersionIdentity, os: string, arch: string): InstallPlan {
   const platform = resolvePlatform(os, arch);
 
   if (platform.os === "darwin") {

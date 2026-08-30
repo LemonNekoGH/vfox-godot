@@ -1,4 +1,4 @@
-import type { CanonicalVersion, GodotVariant } from "./versions";
+import type { GodotVariant, VersionIdentity } from "./versions";
 
 export type HostOS = "linux" | "darwin" | "windows";
 
@@ -51,6 +51,6 @@ function platformTail(platform: Platform, variant: GodotVariant): string {
   return `_${platform.assetArch}${executable}.zip`;
 }
 
-export function buildFilename(version: CanonicalVersion, platform: Platform): string {
+export function buildFilename(version: VersionIdentity, platform: Platform): string {
   return `Godot_v${version.canonical}${platformTail(platform, version.variant)}`;
 }

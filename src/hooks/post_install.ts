@@ -1,7 +1,7 @@
 import * as cmd from "cmd";
 import * as file from "file";
 import { buildInstallPlan } from "../lib/install_layout";
-import { parseVersion } from "../lib/versions";
+import { resolveVersion } from "../lib/versions";
 
 function join(root: string, parts: string[]): string {
   return file.join_path(root, ...parts);
@@ -12,7 +12,7 @@ function quotePosixShellArgument(value: string): string {
 }
 
 PLUGIN.PostInstall = function (this: VfoxPlugin, ctx: PostInstallContext) {
-  const version = parseVersion(ctx.runtimeVersion);
+  const version = resolveVersion(ctx.runtimeVersion);
   const plan = buildInstallPlan(version, RUNTIME.osType, RUNTIME.archType);
 
   for (const required of plan.required) {

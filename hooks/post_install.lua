@@ -43,7 +43,7 @@ local file = require("file")
 local ____install_layout = require("lib.install_layout")
 local buildInstallPlan = ____install_layout.buildInstallPlan
 local ____versions = require("lib.versions")
-local parseVersion = ____versions.parseVersion
+local resolveVersion = ____versions.resolveVersion
 local function join(self, root, parts)
     return file.join_path(
         root,
@@ -57,7 +57,7 @@ local function quotePosixShellArgument(self, value)
     )) .. "'"
 end
 PLUGIN.PostInstall = function(self, ctx)
-    local version = parseVersion(nil, ctx.runtimeVersion)
+    local version = resolveVersion(nil, ctx.runtimeVersion)
     local plan = buildInstallPlan(nil, version, RUNTIME.osType, RUNTIME.archType)
     for ____, required in ipairs(plan.required) do
         local path = join(nil, ctx.rootPath, required)

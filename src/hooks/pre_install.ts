@@ -6,10 +6,10 @@ import {
   type GodotReleaseManifest,
 } from "../lib/manifest";
 import { buildFilename, resolvePlatform } from "../lib/platforms";
-import { parseVersion } from "../lib/versions";
+import { resolveVersion } from "../lib/versions";
 
 PLUGIN.PreInstall = function (this: VfoxPlugin, ctx: PreInstallContext) {
-  const version = parseVersion(ctx.version);
+  const version = resolveVersion(ctx.version);
   const platform = resolvePlatform(RUNTIME.osType, RUNTIME.archType);
   const filename = buildFilename(version, platform);
   const url = manifestUrl(version.tag);

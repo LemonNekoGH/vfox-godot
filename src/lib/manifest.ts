@@ -1,4 +1,4 @@
-import type { CanonicalVersion } from "./versions";
+import type { VersionIdentity } from "./versions";
 import type { Platform } from "./platforms";
 
 export interface GodotReleaseFile {
@@ -21,7 +21,7 @@ export function manifestUrl(tag: string): string {
 }
 
 export function resolveManifestAsset(
-  version: CanonicalVersion,
+  version: VersionIdentity,
   platform: Platform,
   expectedFilename: string,
   manifest: GodotReleaseManifest,

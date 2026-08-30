@@ -17,7 +17,7 @@ Versions use one exact canonical spelling:
 4.7.2-stable_mono
 ```
 
-`_mono` is part of the version identity, so Standard and .NET editors for the same upstream release are separate mise installations. A leading `v`, aliases such as `-mono` or `_dotnet`, explicit patch zero, alpha releases, and padded numeric fields are rejected rather than normalized.
+`_mono` is part of the version identity, so Standard and .NET editors for the same upstream release are separate mise installations. A leading `v`, aliases such as `-mono` or `_dotnet`, explicit patch zero, alpha releases, and padded numeric fields are not normalized or aliased; they do not resolve to a canonical official release.
 
 Supported channels are stable, dev, beta, and release candidate. Exact versions are the portable contract; fuzzy selectors such as `latest` are not documented because version-list handling has differed between vfox hosts.
 

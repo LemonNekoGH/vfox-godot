@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { buildFilename, resolvePlatform } from "../src/lib/platforms";
-import { parseVersion } from "../src/lib/versions";
+import { resolveVersion } from "../src/lib/versions";
 
 const CASES = [
   ["linux", "amd64", "4.7.2-stable", "Godot_v4.7.2-stable_linux.x86_64.zip"],
@@ -25,7 +25,7 @@ const CASES = [
 
 describe("platform filenames", () => {
   it.each(CASES)("maps %s/%s %s", (os, arch, version, filename) => {
-    expect(buildFilename(parseVersion(version), resolvePlatform(os, arch))).toBe(filename);
+    expect(buildFilename(resolveVersion(version), resolvePlatform(os, arch))).toBe(filename);
   });
 
   it("rejects unsupported hosts", () => {

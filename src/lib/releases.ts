@@ -1,5 +1,3 @@
-import { parseVersion, type CanonicalVersion } from "./versions";
-
 export interface GitHubRelease {
   tag_name: string;
   draft: boolean;
@@ -14,15 +12,47 @@ export interface AvailableVersion {
 
 interface EligibleRelease {
   release: GitHubRelease;
-  version: CanonicalVersion;
+  tag: string;
 }
 
-function parseReleaseTag(tag: string): CanonicalVersion | undefined {
-  try {
-    return parseVersion(tag, false);
-  } catch (_reason) {
+function isCanonicalNumber(value: string, allowZero: boolean): boolean {
+  if (value.length === 0 || (value.length > 1 && value.charAt(0) === "0")) {
+    return false;
+  }
+  for (let index = 0; index < value.length; index += 1) {
+    const character = value.charAt(index);
+    if (character < "0" || character > "9") {
+      return false;
+    }
+  }
+  return allowZero || value !== "0";
+}
+
+function releaseChannel(tag: string): "stable" | "preview" | undefined {
+  const parts = tag.split("-");
+  if (parts.length !== 2) {
     return undefined;
   }
+
+  const numbers = parts[0].split(".");
+  if (
+    (numbers.length !== 2 && numbers.length !== 3)
+    || numbers[0] !== "4"
+    || !isCanonicalNumber(numbers[1], true)
+    || (numbers.length === 3 && !isCanonicalNumber(numbers[2], false))
+  ) {
+    return undefined;
+  }
+
+  if (parts[1] === "stable") {
+    return "stable";
+  }
+  for (const preview of ["dev", "beta", "rc"]) {
+    if (parts[1].startsWith(preview) && isCanonicalNumber(parts[1].slice(preview.length), false)) {
+      return "preview";
+    }
+  }
+  return undefined;
 }
 
 export function releasePageUrl(page: number): string {
@@ -50,18 +80,18 @@ export function discoverReleases(fetchPage: (page: number) => GitHubRelease[]): 
       continue;
     }
 
-    const version = parseReleaseTag(release.tag_name);
-    if (!version) {
+    const channel = releaseChannel(release.tag_name);
+    if (!channel) {
       continue;
     }
 
-    const isStable = version.channel === "stable";
+    const isStable = channel === "stable";
     if (release.prerelease === isStable) {
       continue;
     }
 
     seen[release.tag_name] = true;
-    const eligible = { release, version };
+    const eligible = { release, tag: release.tag_name };
     if (isStable) {
       stable.push(eligible);
     } else {
@@ -81,8 +111,8 @@ export function discoverReleases(fetchPage: (page: number) => GitHubRelease[]): 
 
   const result: AvailableVersion[] = [];
   for (const item of [...stable, ...previews]) {
-    result.push({ version: item.version.tag });
-    result.push({ version: `${item.version.tag}_mono`, note: ".NET" });
+    result.push({ version: item.tag });
+    result.push({ version: `${item.tag}_mono`, note: ".NET" });
   }
   return result;
 }

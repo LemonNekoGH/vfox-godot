@@ -1,11 +1,11 @@
 import { describe, expect, it } from "vitest";
 import { resolveManifestAsset, type GodotReleaseManifest } from "../src/lib/manifest";
 import { buildFilename, resolvePlatform } from "../src/lib/platforms";
-import { parseVersion } from "../src/lib/versions";
+import { resolveVersion } from "../src/lib/versions";
 
 describe("manifest lookup", () => {
   it.each(["4.7.2-stable", "4.7.2-stable_mono"])("finds %s by exact filename", (input) => {
-    const version = parseVersion(input);
+    const version = resolveVersion(input);
     const platform = resolvePlatform("linux", "amd64");
     const filename = buildFilename(version, platform);
     const manifest: GodotReleaseManifest = {
@@ -19,7 +19,7 @@ describe("manifest lookup", () => {
   });
 
   it("does not accept a similar filename", () => {
-    const version = parseVersion("4.7.2-stable_mono");
+    const version = resolveVersion("4.7.2-stable_mono");
     const platform = resolvePlatform("windows", "amd64");
     const filename = buildFilename(version, platform);
     expect(() => resolveManifestAsset(version, platform, filename, {
