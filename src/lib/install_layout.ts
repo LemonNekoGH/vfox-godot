@@ -23,15 +23,15 @@ export function buildInstallPlan(version: VersionIdentity, os: string, arch: str
 
   if (platform.os === "darwin") {
     const app = version.variant === "mono" ? "Godot_mono.app" : "Godot.app";
-    const executable = [app, "Contents", "MacOS", "Godot"];
+    const executable = ["Contents", "MacOS", "Godot"];
     const required = [executable];
     if (version.variant === "mono") {
-      required.push([app, "Contents", "Resources", "GodotSharp"]);
+      required.push(["Contents", "Resources", "GodotSharp"]);
     }
     return {
       platform,
       required,
-      moves: [{ source: [app], destination: ["payload", app] }],
+      moves: [{ source: ["Contents"], destination: ["payload", app, "Contents"] }],
       launcherTarget: [app, "Contents", "MacOS", "Godot"],
       launcherName: "godot",
     };
@@ -49,12 +49,14 @@ export function buildInstallPlan(version: VersionIdentity, os: string, arch: str
       };
     }
 
-    const directory = `Godot_v${version.canonical}_linux_${platform.assetArch}`;
     return {
       platform,
-      required: [[directory, executable], [directory, "GodotSharp"]],
-      moves: [{ source: [directory], destination: ["payload", directory] }],
-      launcherTarget: [directory, executable],
+      required: [[executable], ["GodotSharp"]],
+      moves: [
+        { source: [executable], destination: ["payload", executable] },
+        { source: ["GodotSharp"], destination: ["payload", "GodotSharp"] },
+      ],
+      launcherTarget: [executable],
       launcherName: "godot",
     };
   }
@@ -77,9 +79,13 @@ export function buildInstallPlan(version: VersionIdentity, os: string, arch: str
 
   return {
     platform,
-    required: [[stem, gui], [stem, consoleExecutable], [stem, "GodotSharp"]],
-    moves: [{ source: [stem], destination: ["payload", stem] }],
-    launcherTarget: [stem, consoleExecutable],
+    required: [[gui], [consoleExecutable], ["GodotSharp"]],
+    moves: [
+      { source: [gui], destination: ["payload", gui] },
+      { source: [consoleExecutable], destination: ["payload", consoleExecutable] },
+      { source: ["GodotSharp"], destination: ["payload", "GodotSharp"] },
+    ],
+    launcherTarget: [consoleExecutable],
     launcherName: "godot.cmd",
   };
 }

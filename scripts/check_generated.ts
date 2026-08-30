@@ -1,6 +1,10 @@
 import { readdir, readFile } from "node:fs/promises";
 import { join } from "node:path";
 
+async function readText(path: string): Promise<string> {
+  return (await readFile(path, "utf8")).replaceAll("\r\n", "\n");
+}
+
 async function filesUnder(root: string): Promise<string[]> {
   const result: string[] = [];
   for (const entry of await readdir(root, { withFileTypes: true })) {
@@ -24,15 +28,15 @@ async function compareDirectory(generatedRoot: string, committedRoot: string): P
     throw new Error(`Generated file list differs in ${committedRoot}`);
   }
   for (const relative of generated) {
-    const expected = await readFile(join(generatedRoot, relative));
-    const actual = await readFile(join(committedRoot, relative));
-    if (!expected.equals(actual)) {
+    const expected = await readText(join(generatedRoot, relative));
+    const actual = await readText(join(committedRoot, relative));
+    if (expected !== actual) {
       throw new Error(`${join(committedRoot, relative)} is stale; run pnpm build`);
     }
   }
 }
 
-if (!(await readFile("dist/metadata.lua")).equals(await readFile("metadata.lua"))) {
+if (await readText("dist/metadata.lua") !== await readText("metadata.lua")) {
   throw new Error("metadata.lua is stale; run pnpm build");
 }
 await compareDirectory("dist/hooks", "hooks");

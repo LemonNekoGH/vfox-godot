@@ -9,15 +9,15 @@ function ____exports.buildInstallPlan(self, version, os, arch)
     local platform = resolvePlatform(nil, os, arch)
     if platform.os == "darwin" then
         local app = version.variant == "mono" and "Godot_mono.app" or "Godot.app"
-        local executable = {app, "Contents", "MacOS", "Godot"}
+        local executable = {"Contents", "MacOS", "Godot"}
         local required = {executable}
         if version.variant == "mono" then
-            required[#required + 1] = {app, "Contents", "Resources", "GodotSharp"}
+            required[#required + 1] = {"Contents", "Resources", "GodotSharp"}
         end
         return {
             platform = platform,
             required = required,
-            moves = {{source = {app}, destination = {"payload", app}}},
+            moves = {{source = {"Contents"}, destination = {"payload", app, "Contents"}}},
             launcherTarget = {app, "Contents", "MacOS", "Godot"},
             launcherName = "godot"
         }
@@ -33,12 +33,11 @@ function ____exports.buildInstallPlan(self, version, os, arch)
                 launcherName = "godot"
             }
         end
-        local directory = (("Godot_v" .. version.canonical) .. "_linux_") .. platform.assetArch
         return {
             platform = platform,
-            required = {{directory, executable}, {directory, "GodotSharp"}},
-            moves = {{source = {directory}, destination = {"payload", directory}}},
-            launcherTarget = {directory, executable},
+            required = {{executable}, {"GodotSharp"}},
+            moves = {{source = {executable}, destination = {"payload", executable}}, {source = {"GodotSharp"}, destination = {"payload", "GodotSharp"}}},
+            launcherTarget = {executable},
             launcherName = "godot"
         }
     end
@@ -56,9 +55,9 @@ function ____exports.buildInstallPlan(self, version, os, arch)
     end
     return {
         platform = platform,
-        required = {{stem, gui}, {stem, consoleExecutable}, {stem, "GodotSharp"}},
-        moves = {{source = {stem}, destination = {"payload", stem}}},
-        launcherTarget = {stem, consoleExecutable},
+        required = {{gui}, {consoleExecutable}, {"GodotSharp"}},
+        moves = {{source = {gui}, destination = {"payload", gui}}, {source = {consoleExecutable}, destination = {"payload", consoleExecutable}}, {source = {"GodotSharp"}, destination = {"payload", "GodotSharp"}}},
+        launcherTarget = {consoleExecutable},
         launcherName = "godot.cmd"
     }
 end
