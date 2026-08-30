@@ -1,0 +1,3 @@
+metadata.lua linguist-generated=true
+hooks/*.lua linguist-generated=true
+lib/*.lua linguist-generated=true

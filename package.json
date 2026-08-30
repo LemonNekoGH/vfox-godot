@@ -1,0 +1,23 @@
+{
+  "name": "vfox-godot",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.25.0",
+  "scripts": {
+    "compile": "tstl -p tsconfig.json",
+    "build": "pnpm compile && node scripts/sync_generated.mjs",
+    "typecheck": "tstl -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "check:generated": "pnpm compile && node scripts/check_generated.mjs",
+    "check": "pnpm typecheck && pnpm test && pnpm check:generated",
+    "pack:plugin": "pnpm build && node scripts/package_plugin.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "24.13.3",
+    "fflate": "0.8.3",
+    "typescript": "6.0.2",
+    "typescript-to-lua": "1.37.1",
+    "vitest": "4.1.11"
+  }
+}

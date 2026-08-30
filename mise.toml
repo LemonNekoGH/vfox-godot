@@ -1,0 +1,8 @@
+[tools]
+node = { version = "24.20.0", corepack = true }
+
+[tasks.check]
+run = "pnpm check"
+
+[tasks.build]
+run = "pnpm build"
