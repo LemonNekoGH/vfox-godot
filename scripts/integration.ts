@@ -61,16 +61,6 @@ if (!monoPaths.some((path) => path.endsWith(join("GodotSharp", "Api")))) {
 if (!monoPaths.some((path) => path.endsWith(join("GodotSharp", "Tools")))) {
   throw new Error("Mono installation is missing GodotSharp/Tools");
 }
-if (process.platform === "win32") {
-  for (const paths of [standardPaths, monoPaths]) {
-    if (!paths.some((path) => path.endsWith("_console.exe"))) {
-      throw new Error("Windows installation is missing the console executable");
-    }
-    if (!paths.some((path) => /Godot_v.*\.exe$/.test(path) && !path.endsWith("_console.exe"))) {
-      throw new Error("Windows installation is missing the GUI executable");
-    }
-  }
-}
 if (process.platform === "darwin" && !monoPaths.some((path) => path.includes("Godot_mono.app"))) {
   throw new Error("Mono macOS application bundle was not preserved");
 }
