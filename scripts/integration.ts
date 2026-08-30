@@ -5,7 +5,7 @@ import { spawnSync } from "node:child_process";
 const STANDARD = "4.7.2-stable";
 const MONO = "4.7.2-stable_mono";
 
-function mise(...args) {
+function mise(...args: string[]): string {
   const result = spawnSync("mise", args, { encoding: "utf8", shell: false });
   if (result.status !== 0) {
     throw new Error(`mise ${args.join(" ")} failed\n${result.stdout}\n${result.stderr}`);
@@ -13,8 +13,8 @@ function mise(...args) {
   return `${result.stdout}${result.stderr}`.trim();
 }
 
-function walk(root) {
-  const result = [];
+function walk(root: string): string[] {
+  const result: string[] = [];
   for (const entry of readdirSync(root)) {
     const path = join(root, entry);
     result.push(path);
@@ -25,7 +25,7 @@ function walk(root) {
   return result;
 }
 
-function runGodot(version, mono) {
+function runGodot(version: string, mono: boolean): void {
   const output = mise("exec", `godot@${version}`, "--", "godot", "--headless", "--version");
   if (!output.startsWith("4.7.2")) {
     throw new Error(`Unexpected Godot version output: ${output}`);

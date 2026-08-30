@@ -23,4 +23,4 @@ jobs:
       - run: corepack pnpm install --frozen-lockfile
       - run: corepack pnpm check
       - name: Install and invoke both variants through mise
-        run: node scripts/integration.mjs
+        run: node scripts/integration.ts

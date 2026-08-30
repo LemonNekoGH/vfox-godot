@@ -62,7 +62,7 @@ The plugin does not install .NET, export templates, project configuration, or a 
 
 ## Development
 
-The project uses Node.js and pnpm through mise/Corepack:
+The project uses Node.js and pnpm through mise/Corepack. Maintenance scripts are TypeScript files executed directly by Node.js type stripping:
 
 ```sh
 mise install

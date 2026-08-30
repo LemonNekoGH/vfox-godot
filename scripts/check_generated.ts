@@ -1,8 +1,8 @@
 import { readdir, readFile } from "node:fs/promises";
 import { join } from "node:path";
 
-async function filesUnder(root) {
-  const result = [];
+async function filesUnder(root: string): Promise<string[]> {
+  const result: string[] = [];
   for (const entry of await readdir(root, { withFileTypes: true })) {
     const path = join(root, entry.name);
     if (entry.isDirectory()) {
@@ -14,7 +14,7 @@ async function filesUnder(root) {
   return result.sort();
 }
 
-async function compareDirectory(generatedRoot, committedRoot) {
+async function compareDirectory(generatedRoot: string, committedRoot: string): Promise<void> {
   const generated = (await filesUnder(generatedRoot))
     .map((path) => path.slice(generatedRoot.length + 1));
   const committed = (await filesUnder(committedRoot))

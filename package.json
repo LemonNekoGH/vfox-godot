@@ -6,12 +6,12 @@
   "packageManager": "pnpm@12.1.0",
   "scripts": {
     "compile": "tstl -p tsconfig.json",
-    "build": "pnpm compile && node scripts/sync_generated.mjs",
-    "typecheck": "tstl -p tsconfig.json --noEmit",
+    "build": "pnpm compile && node scripts/sync_generated.ts",
+    "typecheck": "tstl -p tsconfig.json --noEmit && tsc -p tsconfig.node.json",
     "test": "vitest run",
-    "check:generated": "pnpm compile && node scripts/check_generated.mjs",
+    "check:generated": "pnpm compile && node scripts/check_generated.ts",
     "check": "pnpm typecheck && pnpm test && pnpm check:generated",
-    "pack:plugin": "pnpm build && node scripts/package_plugin.mjs"
+    "pack:plugin": "pnpm build && node scripts/package_plugin.ts"
   },
   "devDependencies": {
     "@types/node": "24.13.3",

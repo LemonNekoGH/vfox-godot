@@ -2,7 +2,7 @@ import { mkdir, readFile, readdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { zipSync } from "fflate";
 
-async function addTree(entries, root) {
+async function addTree(entries: Record<string, Uint8Array>, root: string): Promise<void> {
   for (const entry of await readdir(root, { withFileTypes: true })) {
     const path = join(root, entry.name);
     if (entry.isDirectory()) {
@@ -13,7 +13,7 @@ async function addTree(entries, root) {
   }
 }
 
-const entries = {};
+const entries: Record<string, Uint8Array> = {};
 for (const path of ["metadata.lua", "README.md", "LICENSE"]) {
   entries[path] = new Uint8Array(await readFile(path));
 }
