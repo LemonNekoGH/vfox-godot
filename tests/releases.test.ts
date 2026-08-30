@@ -36,10 +36,10 @@ describe("release discovery", () => {
 
     expect(requested).toEqual([1, 2, 3]);
     expect(result).toEqual([
-      { version: "4.10-stable" },
-      { version: "4.10-stable_mono", note: ".NET" },
       { version: "4.9-stable" },
       { version: "4.9-stable_mono", note: ".NET" },
+      { version: "4.10-stable" },
+      { version: "4.10-stable_mono", note: ".NET" },
       { version: "4.11-beta1" },
       { version: "4.11-beta1_mono", note: ".NET" },
       { version: "4.11-dev2" },

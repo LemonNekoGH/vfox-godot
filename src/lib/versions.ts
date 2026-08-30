@@ -84,13 +84,3 @@ export function parseVersion(input: string, allowMono = true): CanonicalVersion 
     previewIndex: parsedChannel.previewIndex,
   };
 }
-
-export function compareNumericVersion(left: CanonicalVersion, right: CanonicalVersion): number {
-  if (left.minor !== right.minor) {
-    return right.minor - left.minor;
-  }
-  if (left.patch !== right.patch) {
-    return right.patch - left.patch;
-  }
-  return right.previewIndex - left.previewIndex;
-}

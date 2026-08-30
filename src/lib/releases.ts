@@ -1,4 +1,4 @@
-import { compareNumericVersion, parseVersion, type CanonicalVersion } from "./versions";
+import { parseVersion, type CanonicalVersion } from "./versions";
 
 export interface GitHubRelease {
   tag_name: string;
@@ -69,7 +69,6 @@ export function discoverReleases(fetchPage: (page: number) => GitHubRelease[]): 
     }
   }
 
-  stable.sort((left, right) => compareNumericVersion(left.version, right.version));
   previews.sort((left, right) => {
     if (left.release.published_at !== right.release.published_at) {
       return left.release.published_at > right.release.published_at ? -1 : 1;

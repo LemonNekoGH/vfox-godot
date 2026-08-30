@@ -178,13 +178,4 @@ function ____exports.parseVersion(self, input, allowMono)
         previewIndex = parsedChannel.previewIndex
     }
 end
-function ____exports.compareNumericVersion(self, left, right)
-    if left.minor ~= right.minor then
-        return right.minor - left.minor
-    end
-    if left.patch ~= right.patch then
-        return right.patch - left.patch
-    end
-    return right.previewIndex - left.previewIndex
-end
 return ____exports

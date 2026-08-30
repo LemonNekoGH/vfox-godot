@@ -39,7 +39,6 @@ end
 -- End of Lua Library inline imports
 local ____exports = {}
 local ____versions = require("lib.versions")
-local compareNumericVersion = ____versions.compareNumericVersion
 local parseVersion = ____versions.parseVersion
 local function parseReleaseTag(self, tag)
     do
@@ -110,10 +109,6 @@ function ____exports.discoverReleases(self, fetchPage)
             end
         end
     end
-    __TS__ArraySort(
-        stable,
-        function(____, left, right) return compareNumericVersion(nil, left.version, right.version) end
-    )
     __TS__ArraySort(
         previews,
         function(____, left, right)
