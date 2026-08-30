@@ -10,12 +10,10 @@
     "typecheck": "tstl -p tsconfig.json --noEmit && tsc -p tsconfig.node.json",
     "test": "vitest run",
     "check:generated": "pnpm compile && node scripts/check_generated.ts",
-    "check": "pnpm typecheck && pnpm test && pnpm check:generated",
-    "pack:plugin": "pnpm build && node scripts/package_plugin.ts"
+    "check": "pnpm typecheck && pnpm test && pnpm check:generated"
   },
   "devDependencies": {
     "@types/node": "24.13.3",
-    "fflate": "0.8.3",
     "typescript": "6.0.2",
     "typescript-to-lua": "1.37.1",
     "vitest": "4.1.11"

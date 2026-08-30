@@ -71,7 +71,7 @@ corepack pnpm check
 corepack pnpm build
 ```
 
-Edit only `src/**/*.ts`; never hand-edit root Lua. `pnpm check` runs type checking, unit tests, and a byte-for-byte generated-output check. `pnpm pack:plugin` writes `artifacts/vfox-godot.zip` containing only the runnable plugin and required documentation.
+Edit only `src/**/*.ts`; never hand-edit root Lua. `pnpm check` runs type checking, unit tests, and a byte-for-byte generated-output check.
 
 Every push runs source checks plus real Standard and Mono installation/invocation through mise on Ubuntu, Windows, and macOS. Local integration installation is intentionally not part of the development workflow.
 
