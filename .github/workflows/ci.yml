@@ -20,6 +20,7 @@ jobs:
       - uses: jdx/mise-action@v3
         with:
           cache: true
+      - run: corepack enable pnpm
       - run: corepack pnpm install --frozen-lockfile
       - run: corepack pnpm check
       - name: Install and invoke both variants through mise
